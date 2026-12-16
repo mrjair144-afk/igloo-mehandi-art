@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fff8ef;
+  --color-beige: #f2e5d8;
+  --color-brown: #482b22;
+  --color-gold: #c49a6c;
+  /* Darker rose gold for small text on light backgrounds (readable contrast) */
+  --color-gold-dark: #85592f;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --animate-fade-in: fade-in .45s ease both;
+  @keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  --font-sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-cream text-brown font-sans antialiased; }
+  h1, h2, h3 { @apply font-serif font-semibold leading-tight; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-gold-dark; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .section { @apply py-16 sm:py-24; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-medium tracking-wide transition-colors; }
+  .btn-primary { @apply bg-brown text-cream shadow-md shadow-brown/20 hover:bg-brown/90 hover:shadow-lg; }
+  .btn-outline { @apply border border-gold text-brown hover:border-brown hover:bg-brown hover:text-cream; }
+  .btn:disabled { @apply cursor-not-allowed opacity-60; }
+  .card { @apply rounded-2xl border border-gold/30 bg-white shadow-sm shadow-brown/5; }
+  .card-hover { @apply transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-lg hover:shadow-brown/10; }
+  /* text-base (16px) stops iPhone Safari zooming into inputs */
+  .field { @apply mt-1 w-full min-h-12 rounded-xl border border-brown/25 bg-white px-4 py-3 text-base; }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal-visible { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation: none !important; }
+  .card-hover:hover { translate: none; }
+}

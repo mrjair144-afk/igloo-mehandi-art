@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="32" fill="#482B22"/>
+  <g fill="none" stroke="#C49A6C" stroke-width="2.5">
+    <circle cx="32" cy="32" r="7"/>
+    <path id="p" d="M32 25C24 18 27 10 32 7c5 3 8 11 0 18Z"/>
+    <use href="#p" transform="rotate(90 32 32)"/>
+    <use href="#p" transform="rotate(180 32 32)"/>
+    <use href="#p" transform="rotate(270 32 32)"/>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+.vercel
+*.log
+.DS_Store
+# Backend dependencies and secrets
+backend/node_modules/
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Firebase credentials
+serviceAccountKey.json
+backend/serviceAccountKey.json
+*firebase-adminsdk*.json
+*service-account*.json
+
+# Build folders
+backend/dist/
