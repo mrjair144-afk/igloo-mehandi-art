@@ -1,4 +1,10 @@
+
 {
   "framework": "vite",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/((?!sitemap\\.xml|robots\\.txt|favicon\\.svg|assets/).*)",
+      "destination": "/index.html"
+    }
+  ]
 }
